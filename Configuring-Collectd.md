@@ -1,5 +1,3 @@
-### Collectd
-
 The main Collectd configuration `etc-collectd/collectd.conf.example`.
 
 **Hostname** or **FQDNLookup** must be set prior to starting Collectd.
