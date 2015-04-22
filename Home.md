@@ -1,16 +1,28 @@
+# Status
+
+Current status (build, version, etc.) of container on [Docker Hub](https://registry.hub.docker.com/u/maier/cadvisor-collectd/)
+
+# Requirements
+
+[google/cadvisor](https://registry.hub.docker.com/u/google/cadvisor/)
+
 # Usage
 
-Since Collectd configurations are dynamic and target specific, a mounted volume is used initially. This requirement will be eliminated as configuration support via [etcd](https://coreos.com/using-coreos/etcd/) and [consul](https://www.consul.io/) is added. For now the configurations are distributed through current orchestration methods (ansible, puppet, chef, salt, etc.).
+Use of this container does require configuration. Collectd by its very nature has fairly target specific configurations. Generally speaking, it is not usually possible to apply one configuration to an entire infrastructure. A mounted volume is leveraged initially to provide the configurations, which reside outside the container. This enables the container to be generic but does require that the configurations themselves are distributed as part of whatever CM or orchestration methodology is current in use (ansible, puppet, chef, salt, etc.) The mounted volume requirement will be eliminated as configuration support via [etcd](https://coreos.com/using-coreos/etcd/) and [consul](https://www.consul.io/) is added.
 
-1. Deploy `etc-collectd` to target host and configure.
-1. Start containers. Manual and systemd instructions below configuration section.
+The fundamental steps in using the container are as follows:
+
+1. Deploy `etc-collectd` to target host
+1. Configure Collectd, the CAdvisor plugin and optionally the Mesos plugin.
+1. Start the cadvisor and cadvisor-collectd containers.
 
 
 ## Configuration
 
-1. [[Collectd|Collectd]] **required**
-1. [[CAdvisor collector|CAdvisor]] **required**
-1. [[Mesos collector|Mesos]] **optional**
+1. [[Collectd|Configuring Collectd]] **required**
+1. [[CAdvisor collector|Configuring CAdvisor]] **required**
+1. [[Mesos collector|Configuring Mesos]] **optional**
+
 
 ## Starting
 

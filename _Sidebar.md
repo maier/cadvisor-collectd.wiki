@@ -1,5 +1,5 @@
 * [[Home|Home]]
-* [[Configuration|Configuration]]
+* Configuration
   * [[Collectd|Configuring Collectd]]
   * [[CAdvisor collector|Configuring CAdvisor]]
   * [[Mesos collector|Configuring Mesos]]
