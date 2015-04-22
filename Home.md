@@ -8,7 +8,9 @@ Since Collectd configurations are dynamic and target specific, a mounted volume 
 
 ## Configuration
 
-see wiki
+1. [[Collectd|Collectd]] **required**
+1. [[CAdvisor collector|CAdvisor]] **required**
+1. [[Mesos collector|Mesos]] **optional**
 
 ## Starting
 
