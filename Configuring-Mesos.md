@@ -1,16 +1,15 @@
-### Mesos
+# Files
+
+```
+etc-collectd/mesos.yaml.example
+etc-collectd/mesos-cli.yaml.example
+etc-collectd/conf.d/mesos-exec.conf.example
+etc-collectd/conf.d/mesos-plugin.conf.example
+```
 
 Enabling and configuring the [Mesos](http://mesos.apache.org/) plugin(s) is pretty straight-forward and many settings are defaulted to acceptable values.
 
-#### Mesos metrics configuration
-
-Controls the mesos to collectd metric type translations. Provides facility to ignore specific mesos metrics (information, redundant, etc.).
-
-1. `cd etc-collectd && cp mesos.yaml.example mesos.yaml`
-2. Edit `mesos.yaml`
-3. Read descriptions and update settings accordingly.
-
-#### Mesos plugin configuration
+## Plugin configuration
 
 1. `cd etc-collectd/conf.d && cp mesos.conf.example mesos.conf`
 1. Edit `mesos.conf`
@@ -26,3 +25,12 @@ Controls the mesos to collectd metric type translations. Provides facility to ig
       1. maintain metric continuity at the service level, regardless of which physical host is running the active master currently.
       2. send master metrics using common, virtual hostname/identifier.
    * `MetricConfigFile` - location of mesos metric configuration file. Should be fine at its default of `/etc/collectd/mesos.yaml`.
+
+## Metrics configuration
+
+Controls the mesos to collectd metric type translations. Provides facility to ignore specific mesos metrics (information, redundant, etc.).
+
+1. `cd etc-collectd && cp mesos.yaml.example mesos.yaml`
+2. Edit `mesos.yaml`
+3. Read descriptions and update settings accordingly.
+

@@ -184,6 +184,19 @@ docker_containers:
 
 ## Namespacing
 
+Manipulate metric names to aid in grouping across cluster/infrastructure, as well as, carrying metrics across persistent instances with ephemeral execution.
+
+### Available macros:
+
+* {cn}  container name (as in, from 'docker ps' output name column).
+* {cid} container id (as in, from 'docker ps' output container id column, 12 character hex string).
+* {hn}  the hostname as set by collectd when exec plugin runs command.
+
+Name | Type | Default | Description
+---- | ---- | ------- | -----------
+ns_host | string | "{hn}" | host portion of metric name (applies to exec plugin form only)
+ns_plugin | string | "{cn}." | plugin portion of the metric name
+
 > ### Metric Continuity
 > 
 > Goal: maintain continuity of metrics for a given abstracted context across its physical manifestations.
@@ -195,31 +208,21 @@ docker_containers:
 > To help work around these issues, there are fledgeling namespace capabilities within the cadvisor plugin configuration which allow manipulating the host and plugin portions of the collectd [metric name](https://collectd.org/wiki/index.php/Naming_schema). Collectd also provides a capability called [chains](https://collectd.org/wiki/index.php/Chains) which can apply transformations to the metric names. Leveraging Collectd's changes *may* become an option in a later release of cadvisor-collectd, chains are a complex feature and difficult to get working correctly.
 > 
 > The purpose of the namespacing, which can be configured in the cadvisor and mesos plugins, is to help maintain the continuity of the metrics stream from the perspective of the abstraction (e.g. an instance of a service) regardless of where the stream originates at any point in time. This is a relatively naive implementation, striving to provide the most minimal solution for one specific use-case.
-> 
-
-Apply grouping across cluster/infrastructure as well as carrying metrics across persistent instances with ephemeral execution.
-
-Available macros:
-
-* {cn}  container name (as in, from 'docker ps' output name column).
-* {cid} container id (as in, from 'docker ps' output container id column, 12 character hex string).
-* {hn}  the hostname as set by collectd when exec plugin runs command.
-
-Name | Type | Default | Description
----- | ---- | ------- | -----------
-ns_host | string | "{hn}" | host portion of metric name (applies to exec plugin form only)
-ns_plugin | string | "{cn}." | plugin portion of the metric name
+ 
+ TODO: add more concrete examples
 
 
 ## Metric control
 
 Define which, specific, metrics should be collected and sent to Collectd.
 
-Options:
+### Options:
 
 1. "all" (default), all available metrics from section
 1. "none", no metrics from section
 1. a list of specific metrics from section
+
+### Defaults & examples:
 
 ```
 metrics_cpu:
