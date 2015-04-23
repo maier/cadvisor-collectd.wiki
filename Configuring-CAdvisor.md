@@ -131,11 +131,6 @@ Systems services (filter mode is *include*, only the services containing 'docker
 ```
 system_services:
   include:
-  exclude:
-    - "*"
-
-system_services:
-  include:
     - "mesos"
     - "consul"
     - "marathon"
@@ -147,11 +142,6 @@ system_services:
 Systems services (filter mode is *exclude*, everything except services containing 'mesos', 'consul', and 'marathon', and 'docker.service'):
 
 ```
-system_services:
-  include:
-  exclude:
-    - "*"
-
 system_services:
   include:
     - "*"
