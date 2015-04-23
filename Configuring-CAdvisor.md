@@ -73,13 +73,13 @@ Name | Type | Default | Description
 system_enabled | boolean | true | Enable metrics from cadvisor '/'
 system_fs_metrics | boolean | false| Enable metrics from filesystems from cadvisor '/'
 system_services | map | - | service filtering options
-system_services.options | map | - | group options
-options.include_mounts | boolean | false | Include metrics from '\*.mount' items
-options.include_socket | boolean | false | Include metrics from '*.socket' items
-options.include_docker_scopes | boolean | false | Include metrics from 'docker-\*.scope' items
-options.include_system_slice | boolean | false | Include metrics from '/system.slice' items
-options.include_user_slice | boolean | false | Include metrics from '/user.slice' items
-options.include_other_slices | boolean | false | Include metrics from '\*.slice' items (which are not '/(user\|system).slice')
+.options | map | - | group options
+..include_mounts | boolean | false | Include metrics from '\*.mount' items
+..include_socket | boolean | false | Include metrics from '*.socket' items
+..include_docker_scopes | boolean | false | Include metrics from 'docker-\*.scope' items
+..include_system_slice | boolean | false | Include metrics from '/system.slice' items
+..include_user_slice | boolean | false | Include metrics from '/user.slice' items
+..include_other_slices | boolean | false | Include metrics from '\*.slice' items (which are not '/(user\|system).slice')
 system_services.include | list | [] | List of services to include
 system_services.exclude | list | [] | List of services to exclude
 
