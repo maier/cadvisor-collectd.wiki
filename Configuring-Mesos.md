@@ -96,7 +96,7 @@ Role | "master" | Role of the daemon, **master** or **slave**, from which metric
 
 ```shell
 cd etc-collectd/conf.d && cp mesos-exec.conf.example mesos.conf
-cd etc-collectd && cp mesos-cli.yaml.example mesos-cli.yaml
+cd .. && cp mesos-cli.yaml.example mesos-cli.yaml
 vi mesos-cli.yaml
 ```
 **Mesos Master** example
