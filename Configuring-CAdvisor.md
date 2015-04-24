@@ -8,14 +8,16 @@ etc-collectd/conf.d/cadvisor-plugin.conf.example
 
 Configuring the CAdvisor plugin is required. Collectd will not collect any metrics with its default configuration, which is empty. The reason is that Collectd looks at the **local** system to collect metrics. Since it is running in a container, its local system is limited to the container. CAdvisor provides an option for gathering metrics from the host and other containers which is a much simpler alternative versus altering Collectd.
 
-There are two options for running the CAdvisor plugin.
+There are two options for running the CAdvisor collector.
 
-1. As a python plugin -- more efficient use of resources, no ability to manipulate the *host* portion of the metric name.
-2. As an exec plugin script -- less efficient use of resources, a process is spawned to collect metrics at each interval. But, this method does offer the ability to manipulate the *host* portion of the metric name to help maintain metric continuity.
+1. As a [Python plugin](https://collectd.org/wiki/index.php/Plugin:Python)
+	* **+** More efficient use of resources.
+	* **-** No ability to manipulate the *host* portion of the metric name.
+2. As an [Exec Plugin](https://collectd.org/wiki/index.php/Plugin:Exec)
+	* **-** Less efficient use of resources, a process is spawned to collect metrics at each interval. 
+	* **+** Ability to manipulate the *host* portion of the metric name to assist in maintaining metric continuity.
+	* **!** The origin of the mounted docker socket may have permissions that prevent the exec plugin from accessing. Collectd exec plugin **must** run as a user other than **root**.
 
-This configures the script which gathers metrics from CAdvisor and emits them to Collectd. The documentation and descriptions of the settings are contained within the YAML file. The CAdvisor script is intentionally an *Exec* plugin script. Electing this method versus a direct *Python* plugin module makes verifying configurations and debugging more straight-forward.
-
-Comes in two *flavors*, **Exec** and **Python plugin**. The plugin version is supposed to be more efficient but, the 'host' portion of a metric name cannot be augmented. (it can be changed entirely but not **manipulated**.) The exec version is, less optimal given it executes a separate process every interval but, it does offer the ability to manipulate the 'host' portion of a metric.
 
 ## Basic plugin configuration options
 
@@ -43,7 +45,7 @@ cp cadvisor-plugin.conf.example cadvisor.conf
 vi cadvisor.conf
 ```
 
-### Using the Exec script
+### Using the Exec plugin
 
 ```
 cd etc-collectd/conf.d
@@ -121,7 +123,7 @@ system_services:
     include_docker_scopes: true
     include_system_slice: true
     include_user_slice: true
-    include_other_slice: true
+    include_other_slices: true
   include:
   exclude:
 ```
@@ -275,3 +277,31 @@ metrics_network:
   #- rx_packets
   #- tx_packets
 ```
+
+# Troubleshooting
+<br />
+
+### CAdvisor API access
+
+```
+#
+# context: host running the containers
+#
+curl -s "$(docker inspect --format '{{ .NetworkSettings.IPAddress }}' cadvisor):8080/api/v2.0/machine" | python -m json.tool
+```
+### List of services
+
+```
+#
+# context: host running the containers
+#
+curl "http://$(docker inspect -f '{{.NetworkSettings.IPAddress}}' cadvisor):8080/api/v2.0/stats?recursive=true&count=1" | python -c 'import json,sys,pprint;obj=json.load(sys.stdin);pprint.pprint(obj.keys());'
+```
+
+### Missing service metrics
+
+If certain metrics do not show up for system services, check:
+
+1. Settings of `DefaultCPUAccounting`, `DefaultBlockIOAccounting`, and `DefaultMemoryAccounting` in `/etc/systemd/system.conf`
+2. Settings of `CPUAccouting`, `MemoryAccounting`, and `BlockIOAccounting` in the service unit file.
+

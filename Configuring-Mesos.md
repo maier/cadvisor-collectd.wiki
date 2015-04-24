@@ -7,9 +7,48 @@ etc-collectd/conf.d/mesos-exec.conf.example
 etc-collectd/conf.d/mesos-plugin.conf.example
 ```
 
-Enabling and configuring the [Mesos](http://mesos.apache.org/) plugin(s) is pretty straight-forward and many settings are defaulted to acceptable values.
+Enabling and configuring the [Mesos](http://mesos.apache.org/) plugin(s) is pretty straight-forward and many settings are defaulted to acceptable values. It is *optional*, obviously only applicable if one is running part of Mesos.
 
-## Plugin configuration
+As with the Collectd collector, there are two options for running the Mesos collector.
+
+1. As a [Python plugin](https://collectd.org/wiki/index.php/Plugin:Python)
+	* **+** More efficient use of resources.
+	* **-** No ability to manipulate the *host* portion of the metric name.
+2. As an [Exec Plugin](https://collectd.org/wiki/index.php/Plugin:Exec)
+	* **-** Less efficient use of resources, a process is spawned to collect metrics at each interval. 
+	* **+** Ability to manipulate the *host* portion of the metric name to assist in maintaining metric continuity.
+
+
+## Basic plugin configuration options
+<br />
+
+### Using the Python plugin
+
+**Python plugin configuration**
+
+```
+cd etc-collectd/conf.d
+cp mesos-plugin.conf.example mesos.conf
+vi mesos.conf
+```
+
+### Using the Exec plugin
+
+**Client configuration**
+
+```
+cd etc-collectd
+cp mesos-cli.yaml.example mesos-cli.yaml
+vi mesos-cli.yaml
+```
+
+**Exec plugin configuration**
+```
+cd etc-collectd/conf.d
+cp mesos-plugin.conf.example mesos.conf
+vi mesos.conf
+```
+
 
 1. `cd etc-collectd/conf.d && cp mesos.conf.example mesos.conf`
 1. Edit `mesos.conf`
