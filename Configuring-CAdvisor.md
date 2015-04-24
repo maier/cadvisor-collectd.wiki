@@ -1,5 +1,6 @@
 # Files
-```
+
+```shell
 etc-collectd/cadvisor.yaml.example
 etc-collectd/cadvisor-cli.yaml.example
 etc-collectd/conf.d/cadvisor-exec.conf.example
@@ -39,20 +40,16 @@ ConfigFile | `/etc/collectd/cadvisor.yaml` | Path of the cadvisor plugin feature
 
 ### Using the Python plugin
 
-```
-cd etc-collectd/conf.d
-cp cadvisor-plugin.conf.example cadvisor.conf
+```shell
+cd etc-collectd/conf.d && cp cadvisor-plugin.conf.example cadvisor.conf
 vi cadvisor.conf
 ```
 
 ### Using the Exec plugin
 
-```
-cd etc-collectd/conf.d
-cp cadvisor-exec.conf.example cadvisor.conf
-
-cd ..
-cp cadvisor-cli.yaml.example cadvisor-cli.yaml
+```shell 
+cd etc-collectd/conf.d && cp cadvisor-exec.conf.example cadvisor.conf
+cd .. && cp cadvisor-cli.yaml.example cadvisor-cli.yaml
 vi cadvisor-cli.yaml
 ```
 
@@ -61,9 +58,8 @@ Note, there are no options or changes required to `cadvisor-exec.conf.example` b
 
 ## Feature configuration
 
-```
-cd etc-collectd
-cp cadvisor.yaml.example cadvisor.yaml
+```shell
+cd etc-collectd && cp cadvisor.yaml.example cadvisor.yaml
 vi cadvisor.yaml
 ```
 
@@ -102,20 +98,20 @@ system_services.exclude | list | [] | List of services to exclude
 
 Enable system metrics:
 
-```
+```yaml
 system_enabled: false
 ```
 
 Enable filesystem metrics (system_enabled must be *true* for filesystem metrics):
 
-```
+```yaml
 system_enabled: true
 system_fs_metrics: true
 ```
 
 All system services (filter mode is *everything*):
 
-```
+```yaml
 system_services:
   options:
     include_mounts: true
@@ -130,7 +126,7 @@ system_services:
 
 Systems services (filter mode is *include*, only the services containing 'docker.service', 'mesos', 'consul' and 'marathon' are included):
 
-```
+```yaml
 system_services:
   include:
     - "mesos"
@@ -143,7 +139,7 @@ system_services:
 
 Systems services (filter mode is *exclude*, everything except services containing 'mesos', 'consul', and 'marathon', and 'docker.service'):
 
-```
+```yaml
 system_services:
   include:
     - "*"
@@ -165,7 +161,7 @@ docker_containers | list | ["*"] | List of docker containers to include, or "\*"
 
 All containers:
 
-```
+```yaml
 docker_enabled: true
 docker_socket: "/var/run/docker.sock"
 docker_containers:
@@ -174,7 +170,7 @@ docker_containers:
 
 Specific containers, zookeeper, http, mysql, and the container with ID 2e7390098010.
 
-```
+```yaml
 docker_enabled: true
 docker_socket: "/var/run/docker.sock"
 docker_containers:
@@ -211,7 +207,7 @@ ns_plugin | string | "{cn}." | plugin portion of the metric name
 > 
 > The purpose of the namespacing, which can be configured in the cadvisor and mesos plugins, is to help maintain the continuity of the metrics stream from the perspective of the abstraction (e.g. an instance of a service) regardless of where the stream originates at any point in time. This is a relatively naive implementation, striving to provide the most minimal solution for one specific use-case.
  
- TODO: add more concrete examples
+ TODO: add demonstration examples
 
 
 ## Metric control
@@ -226,7 +222,7 @@ Define which, specific, metrics should be collected and sent to Collectd.
 
 ### Defaults & examples:
 
-```
+```yaml
 metrics_cpu:
   - all
   #- none
@@ -283,7 +279,7 @@ metrics_network:
 
 ### CAdvisor API access
 
-```
+```shell
 #
 # context: host running the containers
 #
@@ -291,7 +287,7 @@ curl -s "$(docker inspect --format '{{ .NetworkSettings.IPAddress }}' cadvisor):
 ```
 ### List of services
 
-```
+```shell
 #
 # context: host running the containers
 #

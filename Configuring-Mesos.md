@@ -37,13 +37,10 @@ TrackingName | "mesos.master" | **Only** applicable to the **active** Mesos mast
 <br />
 ### Using the Python plugin
 
-**Python plugin configuration**
-
-Uncomment the block applicable to this system and update any specific configuration options.
+After copying the configuration file, edit it and uncomment the block applicable to this system and update any other configuration options.
 
 ```shell
-cd etc-collectd/conf.d
-cp mesos-plugin.conf.example mesos.conf
+cd etc-collectd/conf.d && cp mesos-plugin.conf.example mesos.conf
 vi mesos.conf
 ```
 
@@ -91,25 +88,15 @@ vi mesos.conf
 <br />
 ### Using the Exec plugin
 
-**Exec plugin configuration**
-
-There are no changes required to this configuration. Copying the example file to 'mesos.conf' is enough to *enable* the plugin when Collectd (re)starts. The Mesos Exec plugin uses a client which must be configured, see *Client configuration* section below.
-
-```shell
-cd etc-collectd/conf.d && cp mesos-exec.conf.example mesos.conf
-```
-
-**Client configuration**
-
-One additional configuration option must be set for the Exec plugin client. The *role* is implied when using the Python plugin, determined by which module is loaded. For the Exec plugin client, this intent must must be explicitly set.
+There are no changes required to `mesos.conf` beyond copying the example file which is enough to *enable* the plugin when Collectd (re)starts. The Exec plugin client has one additional configuration option which must be set.
 
 Setting | Default | Description
 ------- | ------- | -----------
-Role | "master" | Role of the daemon, **master** or **slave**, from which metrics will be collected.
+Role | "master" | Role of the daemon, **master** or **slave**, from which metrics will be collected. The *role* is implied when using the Python plugin, determined by which module is loaded. For the command line client, this must be explicitly set.
 
 ```shell
-cd etc-collectd
-cp mesos-cli.yaml.example mesos-cli.yaml
+cd etc-collectd/conf.d && cp mesos-exec.conf.example mesos.conf
+cd etc-collectd && cp mesos-cli.yaml.example mesos-cli.yaml
 vi mesos-cli.yaml
 ```
 **Mesos Master** example
@@ -138,8 +125,7 @@ ConfigFile: "/etc/collectd/mesos.yaml"
 Controls the mesos to collectd metric type translations. Provides facility to ignore specific mesos metrics (information, redundant, etc.).
 
 ```shell
-cd etc-collectd
-cp mesos.yaml.example mesos.yaml
+cd etc-collectd && cp mesos.yaml.example mesos.yaml
 vi mesos.yaml
 ```
 
