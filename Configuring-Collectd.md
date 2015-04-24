@@ -1,6 +1,6 @@
 # Files
 
-```
+```shell
 etc-collectd/collectd.conf.example
 etc-collectd/conf.d/write_csv.conf.example
 etc-collectd/conf.d/write_graphite.conf.example
@@ -13,9 +13,8 @@ etc-collectd/conf.d/write_network.conf.example
 
 # Main
 
-```
-cd etc-collectd
-mv collectd.conf.example collectd.conf
+```shell
+cd etc-collectd && cp collectd.conf.example collectd.conf
 ```
 There are two settings in this file which are host specific. For the sake of clarity **host** is the system on which all of this is running. The **host** runs **containers**. The **host** knows about the containers but, the **containers** have limited knowledge of the host itself and any other containers running on the host.
 
@@ -63,9 +62,8 @@ Circonus, InfluxDB, and many other backends have native built-in support for the
 1. Update *Server* setting (one-line or block form) and any others applicable to destination.
    * Note, format for *Server* is `Server "IP|FQDN" "port"`.
 
-```
-cd etc-collectd/conf.d
-cp write_network.conf.example write_network.conf`
+```shell
+cd etc-collectd/conf.d && cp write_network.conf.example write_network.conf`
 vi write_network.conf
 ```
 
@@ -86,9 +84,8 @@ InfluxDB also has a Graphite plugin which can be used by this configuration.
 1. Edit the resulting configuration file.
 1. Update applicable settings for target. *Host*, *Port*, and *Protocol* at a minimum.
 
-```
-cd etc-collectd/conf.d
-cp write_graphite.conf.example write_graphite.conf
+```shell
+cd etc-collectd/conf.d && cp write_graphite.conf.example write_graphite.conf
 vi write_graphite.conf
 ```
 
@@ -104,9 +101,8 @@ vi write_graphite.conf
 1. Edit the resulting configuration file.
 1. Update applicable setting(s), *URL* at a minimum.
 
-```
-cd etc-collectd/conf.d
-cp write_http.conf.example write_http.conf
+```shell
+cd etc-collectd/conf.d && cp write_http.conf.example write_http.conf
 vi write_http.conf
 ```
 
@@ -120,9 +116,8 @@ vi write_http.conf
 1. Edit the resulting configuration file.
 1. Update *DataDir*, default is `/opt/collectd/csv`. Update to write to a mounted volume if the data is needed outside of the container. (export, easier access for testing, etc.)
 
-```
-cd etc-collectd/conf.d
-cp write_csv.conf.example write_csv.conf
+```shell
+cd etc-collectd/conf.d && cp write_csv.conf.example write_csv.conf
 vi write_csv.conf
 ```
 
